@@ -79,3 +79,28 @@ The current API tests validate:
 The room-list endpoint (GET /api/room/) returned three rooms during testing, and all four automated checks passed.
 
 Individual room requests (GET /api/room/{id}) returned 500 Internal Server Error during testing. This behavior remains under investigation.
+
+##API Testing with Newman
+
+The Postman collection was executed using Newman to validate the API endpoints.
+
+### Test Execution Summary
+
+- **Total Requests:** 6
+- **Total Assertions:** 23
+- **Iterations:** 1
+- **Failed Tests:** 0
+- **Skipped Tests:** 0
+
+### Test Report
+
+The HTML execution report generated with Newman is available here:
+
+[View Newman HTML Report] (reports/newman-report.html)
+
+### Tools Used
+
+-Postman
+-Newman
+-JavaScript (Postman test scripts)
+-GitHub
