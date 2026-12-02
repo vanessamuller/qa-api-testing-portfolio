@@ -15,17 +15,64 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "//pm.test(\"Invalid firstname is rejected\", function(){\r\n  //  pm.response.to.have.status(400);\r\n//});\r\n\r\npm.test(\"Minimum valid phone length is accepted\", function(){\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\nconst response = pm.response.json();\r\npm.collectionVariables.set(\"bookingId\", response.bookingid);\r\n\r\n//pm.test(\"Error message validates phone length\", function(){\r\n  //  const response = pm.response.json();\r\n    //pm.expect(JSON.stringify(response)).to.include(\"between 11 and 21\");\r\n//});"
+              "//pm.test(\"Invalid firstname is rejected\", function(){",
+              "  //  pm.response.to.have.status(400);",
+              "//});",
+              "",
+              "pm.test(\"Minimum valid phone length is accepted\", function(){",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "pm.collectionVariables.set(\"bookingId\", response.bookingid);",
+              "",
+              "//pm.test(\"Error message validates phone length\", function(){",
+              "  //  const response = pm.response.json();",
+              "    //pm.expect(JSON.stringify(response)).to.include(\"between 11 and 21\");",
+              "//});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const today = new Date();",
+              "",
+              "const daysUntilCheckin= Math.floor(Math.random()*365)+1;",
+              "",
+              "const checkin = new Date(today);",
+              "checkin.setDate(checkin.getDate() + daysUntilCheckin);",
+              "",
+              "const checkout = new Date(checkin);",
+              "checkout.setDate(checkin.getDate() + 1);",
+              "",
+              "const formatDate = (date) => {",
+              "    const year = date.getFullYear();",
+              "    const month = String(date.getMonth() + 1).padStart(2, '0');",
+              "    const day = String(date.getDate()).padStart(2, '0');",
+              "",
+              "    return `${year}-${month}-${day}`;",
+              "};",
+              "",
+              "pm.variables.set(\"checkin\", formatDate(checkin));",
+              "pm.variables.set(\"checkout\", formatDate(checkout));"
             ]
           }
         }
       ],
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"roomid\": 1,\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"Tester\",\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-12-24\",\r\n        \"checkout\": \"2026-12-25\"\r\n    },\r\n    \"phone\": \"{{phone}}\"\r\n}",
+          "raw": "{\r\n    \"roomid\": 2,\r\n    \"firstname\": \"TestName\",\r\n    \"lastname\": \"Tester\",\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"{{checkin}}\",\r\n        \"checkout\": \"{{checkout}}\"\r\n    },\r\n    \"phone\": \"01234567890\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -151,7 +198,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Response returns the expected status\", function (){\r\n    pm.response.to.have.status(500);\r\n});\r\n\r\npm.test(\"Error response includes the correct path\", function(){\r\n    const response = pm.response.json();\r\n    pm.expect(response.path).to.eql(\"/room/4\");\r\n});"
+              "pm.test(\"Response returns the expected status\", function (){",
+              "    pm.response.to.have.status(500);",
+              "});",
+              "",
+              "pm.test(\"Error response includes the correct path\", function(){",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.path).to.eql(\"/room/5\");",
+              "});"
             ]
           }
         }
@@ -160,14 +214,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/api/room/1",
+          "raw": "{{baseUrl}}/api/room/5",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "api",
             "room",
-            "1"
+            "5"
           ]
         }
       },
@@ -177,11 +231,11 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": ""
+      "value": "https://automationintesting.online"
     },
     {
       "key": "roomId",
-      "value": ""
+      "value": "1"
     },
     {
       "key": "bookingId",
