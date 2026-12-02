@@ -104,3 +104,5 @@ The HTML execution report generated with Newman is available here:
 -Newman
 -JavaScript (Postman test scripts)
 -GitHub
+
+Local development environment configured successfully
